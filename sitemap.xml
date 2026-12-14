@@ -229,6 +229,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://caddis-gr.github.io/fly-fishing-hub/research/archive/techniques/White_Hook_Story.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://caddis-gr.github.io/fly-fishing-hub/research/archive/techniques/Winter_Singiji_Master_Guide.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -240,6 +245,11 @@
   </url>
   <url>
     <loc>https://caddis-gr.github.io/fly-fishing-hub/research/archive/techniques/singiji-light.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://caddis-gr.github.io/fly-fishing-hub/research/buzzer2-trajectory-simulation.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -260,6 +270,16 @@
   </url>
   <url>
     <loc>https://caddis-gr.github.io/fly-fishing-hub/research/micro-nymphing.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://caddis-gr.github.io/fly-fishing-hub/research/ss2-di5-trajectory-simulation.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://caddis-gr.github.io/fly-fishing-hub/research/titan-3d-trajectory-simulation.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -366,7 +386,17 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://caddis-gr.github.io/fly-fishing-hub/gear/reviews/sa-pro-yamame-dt4f-pink-review.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://caddis-gr.github.io/fly-fishing-hub/gear/reviews/sa-sonar-titan-i3-5-review.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://caddis-gr.github.io/fly-fishing-hub/gear/reviews/sage-arrow-790-4-interview.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -381,12 +411,22 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://caddis-gr.github.io/fly-fishing-hub/gear/reviews/snowbee-spectre-pro-wfspst6-review.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://caddis-gr.github.io/fly-fishing-hub/gear/reviews/snowbee-xs-plus-buzzer-2-preview.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://caddis-gr.github.io/fly-fishing-hub/gear/reviews/tt-tech-gloves-review.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://caddis-gr.github.io/fly-fishing-hub/gear/reviews/upl-topcoat-uv-cure-review.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
