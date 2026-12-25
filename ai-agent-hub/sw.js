@@ -1,10 +1,10 @@
 /* AI AGENT HUB · CADDIS-GR — offline shell (network-first, cache fallback) */
-var VERSION = 'ai-agent-hub-v1';
+var VERSION = 'ai-agent-hub-v2';
 var CORE = [
   './',
   './index.html',
-  './assets/style.css',
-  './assets/app.js',
+  './assets/style.css?v=20261225a',
+  './assets/app.js?v=20261225a',
   './manifest.json',
   './icons/favicon.svg',
   './icons/favicon-32.png',
@@ -36,7 +36,7 @@ self.addEventListener('fetch', function (event) {
   if (url.origin !== self.location.origin) return; /* 외부 폰트·링크는 그대로 통과 */
 
   event.respondWith(
-    fetch(req).then(function (res) {
+    fetch(req, { cache: 'no-cache' }).then(function (res) {
       if (res && res.status === 200) {
         var copy = res.clone();
         caches.open(VERSION).then(function (cache) { cache.put(req, copy); });
