@@ -55,6 +55,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
 
 html {
   -webkit-text-size-adjust: 100%;
@@ -385,18 +386,20 @@ main { padding-top: 4px; }
 }
 
 .grid {
+  --gap: clamp(12px, 1.8vw, 18px);
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: clamp(12px, 1.8vw, 18px);
+  gap: var(--gap);
   padding: 4px 0 8px;
 }
 
 /* ---------- card ---------- */
 .card {
   position: relative;
-  flex: 1 1 300px;
-  max-width: 372px;
+  flex: 1 1 100%;
+  max-width: none;
+  min-width: 0;
   min-height: 228px;
   display: flex;
   flex-direction: column;
@@ -756,6 +759,23 @@ main { padding-top: 4px; }
 /* ============================================================
    responsive
    ============================================================ */
+
+/* 2 columns (tablet / wide phone) */
+@media (min-width: 620px) {
+  .card {
+    flex: 1 1 calc((100% - var(--gap)) / 2);
+    max-width: calc((100% - var(--gap)) / 2);
+  }
+}
+
+/* 3 columns (desktop) — 5 cards → 3 + 2 centered */
+@media (min-width: 1000px) {
+  .card {
+    flex: 1 1 calc((100% - 2 * var(--gap)) / 3);
+    max-width: calc((100% - 2 * var(--gap)) / 3);
+  }
+}
+
 @media (min-width: 700px) {
   .modal { place-items: center; }
 }
@@ -769,10 +789,8 @@ main { padding-top: 4px; }
   .search-box { max-width: none; }
 }
 
-@media (max-width: 620px) {
+@media (max-width: 619.98px) {
   .card {
-    flex: 1 1 100%;
-    max-width: none;
     min-height: 0;
     padding: 18px 18px 16px;
     border-radius: 22px;
