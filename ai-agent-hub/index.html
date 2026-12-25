@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AI AGENT HUB · CADDIS-GR</title>
+  <meta name="description" content="뮤즈·듀엣·닷츠·피서·제미나이 — 자주 쓰는 에이전트 AI를 한 화면에 모아 바로 실행하는 런처 허브.">
+  <meta name="color-scheme" content="light dark">
+  <meta id="themeColor" name="theme-color" content="#0B0E11">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="AI Hub">
+  <meta name="format-detection" content="telephone=no">
+  <meta property="og:title" content="AI AGENT HUB · CADDIS-GR">
+  <meta property="og:description" content="뮤즈·듀엣·닷츠·피서·제미나이 — 에이전트 AI 런처 허브">
+  <meta property="og:type" content="website">
+
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('aiHub.v1.theme');
+        if (t !== 'light' && t !== 'dark') {
+          t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = t;
+        var m = document.getElementById('themeColor');
+        if (m) m.setAttribute('content', t === 'dark' ? '#0A0D10' : '#F2EFE7');
+      } catch (e) { document.documentElement.dataset.theme = 'light'; }
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="AI Agent Hub 홈">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28"><circle cx="16" cy="16" r="15" fill="#0E1318"/><g stroke="#E2E9DB" stroke-width="1.4"><line x1="16" y1="16" x2="16" y2="7"/><line x1="16" y1="16" x2="24.6" y2="13.4"/><line x1="16" y1="16" x2="21.3" y2="22.9"/><line x1="16" y1="16" x2="10.7" y2="22.9"/><line x1="16" y1="16" x2="7.4" y2="13.4"/></g><g fill="#F0F2E8"><circle cx="16" cy="7" r="2.2"/><circle cx="24.6" cy="13.4" r="2.2"/><circle cx="21.3" cy="22.9" r="2.2"/><circle cx="10.7" cy="22.9" r="2.2"/><circle cx="7.4" cy="13.4" r="2.2"/></g><circle cx="16" cy="16" r="4.1" fill="#A8E868"/><circle cx="16" cy="16" r="1.6" fill="#0A0F0D"/></svg>
+        </span>
+        <span class="brand-text">CADDIS-GR<span class="brand-tail"> / AI AGENT HUB</span></span>
+      </a>
+      <div class="top-actions">
+        <button id="themeBtn" class="icon-btn" type="button" aria-label="다크 모드로 전환" title="라이트 / 다크 모드">
+          <svg class="ico-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
+          <svg class="ico-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20 14.2A8.4 8.4 0 0 1 9.8 4 8.5 8.5 0 1 0 20 14.2z"/></svg>
+        </button>
+        <button id="addBtn" class="btn btn-primary" type="button" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          <span>에이전트 추가</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <p class="kicker"><span class="pulse" aria-hidden="true"></span>LAUNCH DECK<span class="ksep">·</span><span id="agentCount">5</span> AGENTS</p>
+      <h1 class="title">AI AGENT <span class="title-accent">HUB</span></h1>
+      <p class="hero-sub">요즘 챙겨 쓰는 에이전트 AI를 한 판에.<br class="br-m"> 탭 한 번으로 바로 열립니다.</p>
+
+      <div class="search-row">
+        <div class="search-box">
+          <svg class="search-ico" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.8"/><path d="M16 16l4.4 4.4"/></svg>
+          <input id="search" type="search" inputmode="search" enterkeyhint="search" placeholder="에이전트 검색 — 이름 · 키워드" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="에이전트 검색">
+          <button id="searchClear" class="search-clear" type="button" aria-label="검색어 지우기" hidden>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+          <kbd class="search-kbd" aria-hidden="true">/</kbd>
+        </div>
+      </div>
+
+      <nav class="filters" id="filters" aria-label="카테고리 필터"></nav>
+    </section>
+
+    <main>
+      <div class="list-head">
+        <span class="list-title" id="listTitle">전체 에이전트</span>
+        <span class="list-count" id="resultCount">5 AGENTS</span>
+      </div>
+      <section id="grid" class="grid" aria-live="polite"></section>
+      <div id="empty" class="empty" hidden>
+        <div class="empty-mark" aria-hidden="true">○</div>
+        <p class="empty-title" id="emptyTitle">결과가 없습니다</p>
+        <p class="empty-desc" id="emptyDesc"></p>
+        <button id="emptyAdd" class="btn btn-primary" type="button" hidden>＋ 이 이름으로 추가</button>
+      </div>
+    </main>
+
+    <footer class="foot">
+      <span class="foot-note">즐겨찾기와 추가한 카드는 이 기기에만 저장됩니다.</span>
+      <button id="resetBtn" class="link-btn" type="button">기본 상태로 초기화</button>
+    </footer>
+  </div>
+
+  <!-- 에이전트 추가 모달 -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <h2 id="modalTitle">에이전트 추가</h2>
+        <button class="icon-btn" type="button" data-close aria-label="닫기">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <form id="addForm" novalidate>
+        <label class="field">
+          <span class="field-label">이름 <em>*</em></span>
+          <input id="fName" name="name" type="text" maxlength="30" required placeholder="예: 뮤즈" autocomplete="off">
+        </label>
+        <label class="field">
+          <span class="field-label">주소 (URL) <em>*</em></span>
+          <input id="fUrl" name="url" type="url" required placeholder="https://" autocomplete="off" autocapitalize="off" spellcheck="false">
+        </label>
+        <label class="field">
+          <span class="field-label">한 줄 설명</span>
+          <input id="fDesc" name="desc" type="text" maxlength="120" placeholder="무엇을 해주는 에이전트인지 짧게">
+        </label>
+        <div class="field-row">
+          <label class="field">
+            <span class="field-label">분류</span>
+            <select id="fCat" name="cat">
+              <option value="daily">비서·일상</option>
+              <option value="work">업무·생산성</option>
+              <option value="research">리서치·검색</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="field-label">태그 <span class="opt">(쉼표로 구분)</span></span>
+            <input id="fTags" name="tags" type="text" maxlength="80" placeholder="앱, 무료" autocomplete="off">
+          </label>
+        </div>
+        <p class="form-err" id="formErr" role="alert" hidden></p>
+        <div class="modal-actions">
+          <button class="btn btn-ghost" type="button" data-close>취소</button>
+          <button class="btn btn-primary" type="submit">추가하기</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/app.js" defer></script>
+</body>
+</html>
