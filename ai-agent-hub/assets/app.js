@@ -33,6 +33,19 @@
   /* ---------- built-in agents (5, verified official URLs) ---------- */
   var BUILTIN = [
     {
+      id: 'pickle',
+      name: '피서',
+      en: 'Pickle',
+      org: 'Pickle',
+      desc: '전화·주문·예약·일정을 대신 처리하는 나만의 개인 AI 비서. iPhone·Android 앱',
+      url: 'https://pickle.com/ko',
+      cat: 'daily',
+      tags: ['Pickle', '개인 비서', '앱 전용'],
+      brand: '#4E9F3D',
+      brand2: '#2C7527',
+      glyph: 'pickle'
+    },
+    {
       id: 'muse',
       name: '뮤즈',
       en: 'Muse',
@@ -70,19 +83,6 @@
       brand: '#10A37F',
       brand2: '#0B7A5E',
       glyph: 'dots'
-    },
-    {
-      id: 'pickle',
-      name: '피서',
-      en: 'Pickle',
-      org: 'Pickle',
-      desc: '전화·주문·예약·일정을 대신 처리하는 나만의 개인 AI 비서. iPhone·Android 앱',
-      url: 'https://pickle.com/ko',
-      cat: 'daily',
-      tags: ['Pickle', '개인 비서', '앱 전용'],
-      brand: '#4E9F3D',
-      brand2: '#2C7527',
-      glyph: 'pickle'
     },
     {
       id: 'gemini',

@@ -1,10 +1,10 @@
 /* AI AGENT HUB · CADDIS-GR — offline shell (network-first, cache fallback) */
-var VERSION = 'ai-agent-hub-v2';
+var VERSION = 'ai-agent-hub-v3';
 var CORE = [
   './',
   './index.html',
-  './assets/style.css?v=20261225a',
-  './assets/app.js?v=20261225a',
+  './assets/style.css?v=20261225b',
+  './assets/app.js?v=20261225b',
   './manifest.json',
   './icons/favicon.svg',
   './icons/favicon-32.png',
