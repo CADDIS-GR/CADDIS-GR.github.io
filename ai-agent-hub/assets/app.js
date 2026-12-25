@@ -39,6 +39,7 @@
       org: 'Pickle',
       desc: '전화·주문·예약·일정을 대신 처리하는 나만의 개인 AI 비서. iPhone·Android 앱',
       url: 'https://pickle.com/ko',
+      appUrl: 'pickle://',
       cat: 'daily',
       tags: ['Pickle', '개인 비서', '앱 전용'],
       brand: '#4E9F3D',
@@ -52,6 +53,7 @@
       org: 'Meta',
       desc: '메일·일정·쇼핑·예약까지 대신 처리하는 메타의 개인 AI 에이전트. 앱과 웹에서 사용',
       url: 'https://muse.ai/',
+      appUrl: 'hatch://',
       cat: 'daily',
       tags: ['Meta', '개인 비서', '앱·웹'],
       brand: '#5B6CFF',
@@ -131,6 +133,12 @@
     return 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')';
   }
   function isDark() { return document.documentElement.dataset.theme === 'dark'; }
+  function isMobileDevice() {
+    var ua = navigator.userAgent || '';
+    if (/iPhone|iPod|iPad|Android/i.test(ua)) return true;
+    if (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) return true;
+    return false;
+  }
 
   function load(key, fallback) {
     try {
@@ -328,6 +336,19 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2200);
   }
+
+  /* ---------- card launch: native app scheme on mobile ---------- */
+  grid.addEventListener('click', function (ev) {
+    var hit = ev.target.closest ? ev.target.closest('.card-hit') : null;
+    if (!hit) return;
+    if (!isMobileDevice()) return;
+    var card = hit.closest('.card');
+    if (!card) return;
+    var entry = findEntry(card.dataset.id);
+    if (!entry || !entry.appUrl) return;
+    ev.preventDefault();
+    window.location.href = entry.appUrl;
+  });
 
   /* ---------- favorites + delete (delegated) ---------- */
   grid.addEventListener('click', function (ev) {
